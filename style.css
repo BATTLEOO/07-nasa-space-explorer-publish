@@ -1,0 +1,363 @@
+/* Global reset & box sizing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --nasa-blue: #0b3d91;
+  --nasa-red: #fc3d21;
+  --nasa-navy: #06142b;
+  --nasa-slate: #1b2740;
+  --nasa-sky: #dce9f7;
+  --nasa-white: #ffffff;
+  --nasa-text: #f8fbff;
+  --nasa-muted: #c2d0e5;
+}
+
+/* Base page styles */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.14), transparent 28%),
+    linear-gradient(180deg, #07111f 0%, #0b2148 45%, #08101c 100%);
+  color: var(--nasa-text);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Centered container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--nasa-blue), var(--nasa-navy));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nasa-white);
+}
+
+/* Logo */
+.logo {
+  width: 140px;
+}
+
+/* Date‐picker & button row */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+  padding: 0 20px;
+}
+
+/* Inputs and buttons */
+input[type="date"],
+button {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  color: var(--nasa-white);
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.4;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+/* Button specific */
+button {
+  background: linear-gradient(135deg, var(--nasa-red), #d92d12);
+  color: var(--nasa-white);
+  border-color: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 0 10px 20px rgba(252, 61, 33, 0.28);
+}
+button:hover {
+  background: linear-gradient(135deg, #ff5a3c, var(--nasa-red));
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Stack horizontally on wider screens */
+@media (min-width: 600px) {
+  .filters {
+    flex-direction: row;
+    padding: 0;
+  }
+  
+  input[type="date"],
+  button {
+    width: auto;
+  }
+}
+
+/* Gallery flex container */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+}
+
+/* Gallery items */
+.gallery-item {
+  flex: 1 1 100%;  /* full width by default */
+  min-width: 280px;
+  max-width: 500px;
+  background: linear-gradient(180deg, rgba(9, 20, 38, 0.96), rgba(13, 34, 63, 0.96));
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-image-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gallery-image-button:focus-visible,
+.modal-close:focus-visible {
+  outline: 3px solid #111827;
+  outline-offset: 3px;
+}
+
+/* Three columns on wider screens */
+@media (min-width: 1000px) {
+  .gallery-item {
+    flex: 0 1 31%;
+  }
+}
+
+.gallery-item img,
+.gallery-item video,
+.gallery-item iframe {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.gallery-item img {
+  transition: transform 0.35s ease;
+  transform-origin: center;
+}
+
+.gallery-image-button:hover img,
+.gallery-image-button:focus-visible img {
+  transform: scale(1.06);
+}
+
+.gallery-item video {
+  background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img {
+    transition: none;
+  }
+
+  .gallery-image-button:hover img,
+  .gallery-image-button:focus-visible img {
+    transform: none;
+  }
+}
+
+.gallery-item a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--nasa-white);
+  text-decoration: none;
+}
+
+.gallery-item a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.gallery-item p {
+  margin-top: 10px;
+  padding: 5px;
+  font-size: 14px;
+  color: var(--nasa-muted);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 24, 39, 0.78);
+  z-index: 1000;
+}
+
+.modal-open {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: linear-gradient(180deg, #0a1b34, #081122);
+  color: var(--nasa-text);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.modal-image {
+  width: 100%;
+  display: block;
+  max-height: 55vh;
+  object-fit: contain;
+  background: #000;
+}
+
+.modal-media {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 0;
+}
+
+.modal-video {
+  width: 100%;
+  max-height: 55vh;
+  background: #000;
+  border-radius: 12px;
+}
+
+.modal-link {
+  align-self: flex-start;
+  color: var(--nasa-sky);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.modal-link:hover {
+  text-decoration: underline;
+}
+
+.modal-content {
+  padding: 20px;
+}
+
+.modal-content h2 {
+  margin-bottom: 8px;
+  color: var(--nasa-white);
+  letter-spacing: 0.04em;
+}
+
+.modal-date {
+  margin-bottom: 12px;
+  color: var(--nasa-sky);
+  font-weight: bold;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--nasa-red);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+body.modal-lock {
+  overflow: hidden;
+}
+
+/* Placeholder content */
+.placeholder {
+  flex: 1 1 100%;
+  text-align: center;
+  padding: 40px;
+  color: var(--nasa-sky);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.loading-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.loading-message {
+  color: var(--nasa-white);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.space-fact-label {
+  margin-top: 8px;
+  color: var(--nasa-sky);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.space-fact-text {
+  color: var(--nasa-white);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.placeholder-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
